@@ -5,7 +5,7 @@ export const dilSec = d => (DILLER.includes(d) ? d : VARSAYILAN_DIL);
 
 const METIN = {
   en: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "Playlist",
     oturumGerekli: "Sign-in required for this video. Choose your signed-in browser under Settings › Browser cookies.",
     desteklenmiyor: m => "Unsupported URL: " + m,
@@ -36,7 +36,7 @@ const METIN = {
     bulunamadi: "Not found",
   },
   tr: {
-    uygAdi: "Video İndirici",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "Oynatma listesi",
     oturumGerekli: "Bu video için oturum açman gerekiyor. Ayarlar › Tarayıcı çerezleri'nden, siteye giriş yaptığın tarayıcıyı seç.",
     desteklenmiyor: m => "Bu bağlantı desteklenmiyor: " + m,
@@ -67,7 +67,7 @@ const METIN = {
     bulunamadi: "Bulunamadı",
   },
   es: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "Lista de reproducción",
     oturumGerekli: "Este video requiere iniciar sesión. Selecciona tu navegador en Ajustes › Cookies del navegador.",
     desteklenmiyor: m => "URL no compatible: " + m,
@@ -98,7 +98,7 @@ const METIN = {
     bulunamadi: "No encontrado",
   },
   de: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "Playlist",
     oturumGerekli: "Anmeldung erforderlich. Wähle deinen Browser unter Einstellungen › Browser-Cookies.",
     desteklenmiyor: m => "Nicht unterstützte URL: " + m,
@@ -129,7 +129,7 @@ const METIN = {
     bulunamadi: "Nicht gefunden",
   },
   fr: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "Playlist",
     oturumGerekli: "Connexion requise. Sélectionnez votre navigateur dans Paramètres › Cookies du navigateur.",
     desteklenmiyor: m => "URL non prise en charge : " + m,
@@ -160,7 +160,7 @@ const METIN = {
     bulunamadi: "Introuvable",
   },
   ja: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     oynatmaListesi: "プレイリスト",
     oturumGerekli: "サインインが必要です。「設定 › ブラウザのCookie」でログイン済みブラウザを選択してください。",
     desteklenmiyor: m => "未対応のURL: " + m,

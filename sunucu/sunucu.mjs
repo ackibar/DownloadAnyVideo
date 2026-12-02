@@ -38,13 +38,13 @@ const AYAR_DOSYASI = path.join(KOK, "ayarlar.json");
 const VARSAYILAN = {
   dil: VARSAYILAN_DIL, // "tr" | "en"
   tema: "acik",       // "acik" (Braun Stone) | "koyu" (Braun Carbon)
-  klasor: path.join(os.homedir(), "Downloads", "Video İndirici"),
+  klasor: path.join(os.homedir(), "Downloads", "DownloadAnyVideo"),
   uyumlu: true,       // VP9/AV1/Opus gelirse HEVC/AAC MP4'e çevir (her yerde oynar)
   bolumGom: true,     // YouTube bölümlerini MP4 içine göm (--embed-chapters)
   kalite: "en-iyi",
   cerez: "",          // "", "chrome", "safari", "firefox", "brave", "edge"
   esZamanli: 3,
-  muzikKlasoru: path.join(os.homedir(), "Downloads", "Video İndirici", "Müzik"),
+  muzikKlasoru: path.join(os.homedir(), "Downloads", "DownloadAnyVideo", "Audio"),
   mod: "video",       // arayüzün son açık sekmesi: "video" | "muzik"
   muzikBicim: "mp3",
   bildirim: true,

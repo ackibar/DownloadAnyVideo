@@ -11,7 +11,7 @@ foreach ($a in 'yt-dlp','ffmpeg') {
   }
 }
 $node = (Get-Command node -ErrorAction Stop).Source
-$calisma = Join-Path $env:LOCALAPPDATA 'VideoIndirici'
+$calisma = Join-Path $env:LOCALAPPDATA 'DownloadAnyVideo'
 New-Item -ItemType Directory -Force $calisma | Out-Null
 # ayarlar.json korunur
 robocopy "$kok\sunucu" "$calisma\sunucu" /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -22,16 +22,16 @@ Set-Content -Encoding ASCII $vbs "CreateObject(`"WScript.Shell`").Run `"`"`"$nod
 $eylem = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument "`"$vbs`""
 $tetik = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 # Görev zaten aynı başlatıcıyı çalıştırıyorsa dokunma (yönetici olarak açılmış görev yeniden yazılamayabilir).
-$gorev = Get-ScheduledTask -TaskName 'VideoIndirici' -ErrorAction SilentlyContinue
+$gorev = Get-ScheduledTask -TaskName 'DownloadAnyVideo' -ErrorAction SilentlyContinue
 if (-not $gorev -or $gorev.Actions[0].Arguments -ne "`"$vbs`"") {
-  try { Register-ScheduledTask -TaskName 'VideoIndirici' -Action $eylem -Trigger $tetik -Force | Out-Null }
+  try { Register-ScheduledTask -TaskName 'DownloadAnyVideo' -Action $eylem -Trigger $tetik -Force | Out-Null }
   catch { Write-Warning "Zamanlanmış görev yazılamadı ($($_.Exception.Message)). kur.ps1'i bir kez yönetici olarak çalıştır." }
 }
 # Eski motoru yalnız portundan bulup kapat (yeni kod yüklensin), sonra yeniden başlat.
 (netstat -ano | Select-String '127\.0\.0\.1:7799\s+\S+\s+LISTENING\s+(\d+)').Matches |
   ForEach-Object { Stop-Process -Id ([int]$_.Groups[1].Value) -Force -ErrorAction SilentlyContinue }
 Start-Sleep -Milliseconds 500
-try { Start-ScheduledTask -TaskName 'VideoIndirici' } catch { Start-Process wscript.exe "`"$vbs`"" }
+try { Start-ScheduledTask -TaskName 'DownloadAnyVideo' } catch { Start-Process wscript.exe "`"$vbs`"" }
 
 # Simge (.ico + bildirimler için .png)
 $simge = Join-Path $calisma 'simge.ico'
@@ -67,26 +67,22 @@ sh.Run """$edge"" --app=http://127.0.0.1:7799/ --window-size=1060,820", 1, False
 "@
 $kabuk = New-Object -ComObject WScript.Shell
 $kisayollar = @(
-  (Join-Path ([Environment]::GetFolderPath('Programs')) 'Video İndirici.lnk'),
-  (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Video İndirici.lnk')
+  (Join-Path ([Environment]::GetFolderPath('Programs')) 'DownloadAnyVideo.lnk'),
+  (Join-Path ([Environment]::GetFolderPath('Desktop')) 'DownloadAnyVideo.lnk')
 )
 foreach ($yol in $kisayollar) {
-  # WScript.Shell "İ"yi dosya adında "I"ya çeviriyor: ASCII adla yazıp sonra yeniden adlandır.
-  $gecici = Join-Path (Split-Path $yol) 'VideoIndirici-kur.lnk'
-  Remove-Item $gecici, ($yol -replace 'İ', 'I') -Force -ErrorAction SilentlyContinue
-  $k = $kabuk.CreateShortcut($gecici)
+  $k = $kabuk.CreateShortcut($yol)
   $k.TargetPath = "$env:WINDIR\System32\wscript.exe"
   $k.Arguments = "`"$ac`""
   $k.IconLocation = "$simge,0"
-  $k.Description = 'Video İndirici'
+  $k.Description = 'DownloadAnyVideo'
   $k.WorkingDirectory = $calisma
   $k.Save()
-  Move-Item -LiteralPath $gecici -Destination $yol -Force
 }
-# Bildirimlerde "Video İndirici" adı ve simgesi görünsün (sunucu bu kimlikle toast gösterir).
-$aumid = 'HKCU:\Software\Classes\AppUserModelId\VideoIndirici'
+# Bildirimlerde "DownloadAnyVideo" adı ve simgesi görünsün.
+$aumid = 'HKCU:\Software\Classes\AppUserModelId\DownloadAnyVideo'
 New-Item -Force $aumid | Out-Null
-Set-ItemProperty $aumid DisplayName 'Video İndirici'
+Set-ItemProperty $aumid DisplayName 'DownloadAnyVideo'
 Set-ItemProperty $aumid IconUri ([IO.Path]::ChangeExtension($simge, '.png'))
 
-Write-Host "OK: Başlat menüsü ve Masaüstünde 'Video İndirici' kısayolu hazır. Motor: http://127.0.0.1:7799  (kod değişince kur.ps1'i yeniden çalıştır)"
+Write-Host "OK: DownloadAnyVideo installed (http://127.0.0.1:7799)"

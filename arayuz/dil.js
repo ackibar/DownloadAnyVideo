@@ -1,7 +1,7 @@
 // Arayüz çoklu dil sözlüğü: EN (varsayılan), TR, ES, DE, FR, JA.
 const SOZLUK = {
   en: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "Download type",
     video: "Video",
     muzik: "Audio",
@@ -111,7 +111,7 @@ const SOZLUK = {
     hariciAc: "Open in external player",
   },
   tr: {
-    uygAdi: "Video İndirici",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "İndirme türü",
     video: "Video",
     muzik: "Müzik",
@@ -221,7 +221,7 @@ const SOZLUK = {
     hariciAc: "Harici oynatıcıda aç",
   },
   es: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "Tipo de descarga",
     video: "Video",
     muzik: "Audio",
@@ -331,7 +331,7 @@ const SOZLUK = {
     hariciAc: "Abrir en reproductor externo",
   },
   de: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "Download-Typ",
     video: "Video",
     muzik: "Audio",
@@ -441,7 +441,7 @@ const SOZLUK = {
     hariciAc: "Extern öffnen",
   },
   fr: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "Type de téléchargement",
     video: "Vidéo",
     muzik: "Audio",
@@ -551,7 +551,7 @@ const SOZLUK = {
     hariciAc: "Ouvrir dans le lecteur externe",
   },
   ja: {
-    uygAdi: "Video Downloader",
+    uygAdi: "DownloadAnyVideo",
     indirmeTuru: "ダウンロード種別",
     video: "動画",
     muzik: "音声",

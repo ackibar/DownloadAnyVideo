@@ -1,4 +1,4 @@
-# Video Downloader (Video İndirici)
+# DownloadAnyVideo
 
 [Türkçe](README.tr.md) | **English**
 

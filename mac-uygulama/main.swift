@@ -7,7 +7,7 @@ let ADRES = URL(string: "http://127.0.0.1:7799/")!
 let TR = (Locale.preferredLanguages.first ?? "en").lowercased().hasPrefix("tr")
 let bilgi = Bundle.main.infoDictionary ?? [:]
 let NODE = bilgi["VINode"] as? String ?? "/opt/homebrew/bin/node"
-let CALISMA = bilgi["VICalisma"] as? String ?? NSHomeDirectory() + "/Library/Application Support/Video İndirici"
+let CALISMA = bilgi["VICalisma"] as? String ?? NSHomeDirectory() + "/Library/Application Support/DownloadAnyVideo"
 
 // Braun Broadcast Deck zemin rengi (stil.css --zemin ile aynı: taş grisi / karbon).
 let ZEMIN = NSColor(name: nil) { g in
@@ -54,7 +54,7 @@ final class Uygulama: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
     pencere = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1060, height: 820),
                        styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                        backing: .buffered, defer: false)
-    pencere.title = TR ? "Video İndirici" : "Video Downloader"
+    pencere.title = "DownloadAnyVideo"
     pencere.titleVisibility = .hidden
     pencere.titlebarAppearsTransparent = true
     pencere.backgroundColor = ZEMIN
@@ -203,7 +203,7 @@ final class Uygulama: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavig
       if !ek.isEmpty { o.keyEquivalentModifierMask = [.command, ek] }
       return o
     }
-    let ad = TR ? "Video İndirici" : "Video Downloader"
+    let ad = "DownloadAnyVideo"
     let digerleri = oge(TR ? "Diğerlerini Gizle" : "Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", .option)
     alt(ad, [
       oge(TR ? "\(ad) Hakkında" : "About \(ad)", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
