@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Downloader</title>
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body data-mod="video">
+  <header class="ust" id="ust">
+    <div class="marka"><span class="logo" aria-hidden="true"></span><span data-i18n="uygAdi">Video İndirici</span></div>
+    <div class="mod" id="mod" role="tablist" data-i18n-aria="indirmeTuru" aria-label="İndirme türü">
+      <button type="button" role="tab" data-mod="video" aria-selected="true"><svg class="ik"><use href="#i-video"/></svg><span data-i18n="video">Video</span></button>
+      <button type="button" role="tab" data-mod="muzik" aria-selected="false"><svg class="ik"><use href="#i-muzik"/></svg><span data-i18n="muzik">Müzik</span></button>
+    </div>
+    <div class="sag">
+      <button type="button" class="ikon" id="temaBtn" data-i18n-title="temaDegistir" data-i18n-aria="temaDegistir" title="Switch theme (Light / Dark)" aria-label="Switch theme"><svg class="ik"><use href="#i-tema"/></svg></button>
+      <button type="button" class="ikon" id="klasorBtn" data-i18n-title="klasorAc" data-i18n-aria="klasorAc" title="Open download folder" aria-label="Open download folder"><svg class="ik"><use href="#i-klasor"/></svg></button>
+      <button type="button" class="ikon" id="ayarBtn" data-i18n-title="ayarlar" data-i18n-aria="ayarlar" title="Settings" aria-label="Settings"><svg class="ik"><use href="#i-ayar"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <form class="arama" id="form" autocomplete="off">
+      <span class="url-etiket" aria-hidden="true">URL</span>
+      <input id="url" type="text" inputmode="url" spellcheck="false" data-i18n-ph="baglantiYapistir" data-i18n-aria="videoBaglantisi" placeholder="Bağlantıyı yapıştır" aria-label="Video bağlantısı" autofocus>
+      <button type="button" class="hafif" id="topluBtn" data-i18n-title="topluBaslik" title="Toplu bağlantı indir"><svg class="ik"><use href="#i-toplu"/></svg><span data-i18n="toplu">Toplu</span></button>
+      <button type="button" class="hafif" id="yapistirBtn"><svg class="ik"><use href="#i-pano"/></svg><span data-i18n="yapistir">Yapıştır</span></button>
+      <button type="submit" class="ana" id="bulBtn" data-i18n="bul">Bul</button>
+    </form>
+    <p class="ipucu" id="ipucu"></p>
+    <button type="button" class="pano-oneri gizli" id="panoOneri"></button>
+
+    <section id="onizleme" aria-live="polite"></section>
+
+    <section class="indirmeler">
+      <div class="baslik-satir">
+        <h2 data-i18n="indirmeler">İndirmeler</h2>
+        <div class="filtre" id="filtre" role="tablist">
+          <button type="button" data-f="tumu" class="secili" data-i18n="tumu">Tümü</button>
+          <button type="button" data-f="suren"><span data-i18n="suren">Sürüyor</span> <b id="sayiSuren"></b></button>
+          <button type="button" data-f="biten"><span data-i18n="biten">Biten</span> <b id="sayiBiten"></b></button>
+        </div>
+        <span class="bosluk"></span>
+        <button type="button" class="metin-btn" id="temizleBtn" data-i18n="bitenleriTemizle">Bitenleri temizle</button>
+      </div>
+      <div class="liste" id="liste"></div>
+      <div class="bos gizli" id="bos">
+        <div class="bos-simge"><svg class="ik"><use href="#i-indir"/></svg></div>
+        <h3 data-i18n="indirmeyeHazir">İndirmeye hazır</h3>
+        <p data-i18n="bosAciklama">Bir bağlantı yapıştır ya da pencereye sürükle. yt-dlp'nin desteklediği 1000'den fazla site.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="birak" id="birak"><div><svg class="ik"><use href="#i-indir"/></svg><span data-i18n="baglantiyiBirak">Bağlantıyı bırak</span></div></div>
+  <div class="toastlar" id="toastlar" aria-live="polite"></div>
+
+  <dialog id="sor" class="sor">
+    <h3 id="sorBaslik"></h3>
+    <p id="sorMetin"></p>
+    <div class="sor-dugmeler" id="sorDugmeler"></div>
+  </dialog>
+
+  <dialog id="ayarlar" class="ayarlar">
+    <div class="d-ust"><h2 data-i18n="ayarlar">Ayarlar</h2><button type="button" class="ikon" id="aKapat" data-i18n-aria="kapat" aria-label="Kapat"><svg class="ik"><use href="#i-x"/></svg></button></div>
+    <div class="d-govde">
+      <h4 data-i18n="klasorler">Klasörler</h4>
+      <div class="grup">
+        <div class="satir"><div><b data-i18n="videolar">Videolar</b><code id="aKlasor"></code></div><button type="button" class="hafif kucuk" data-klasor="video" data-i18n="degistir">Değiştir</button></div>
+        <div class="satir"><div><b data-i18n="muzikler">Müzikler</b><code id="aMuzikKlasor"></code></div><button type="button" class="hafif kucuk" data-klasor="muzik" data-i18n="degistir">Değiştir</button></div>
+      </div>
+
+      <h4 data-i18n="video">Video</h4>
+      <div class="grup">
+        <label class="satir"><div><b data-i18n="varsayilanKalite">Varsayılan kalite</b></div>
+          <select id="aKalite"><option value="en-iyi" data-i18n="enIyi">En iyi</option><option value="2160">4K</option><option value="1440">2K</option><option value="1080">1080p</option><option value="720">720p</option></select></label>
+        <label class="satir"><div><b data-i18n="uyumluMp4">Uyumlu MP4'e çevir</b><small id="aUyumluAciklama"></small></div>
+          <span class="anahtar"><input type="checkbox" id="aUyumlu"><span class="ray"></span></span></label>
+        <label class="satir"><div><b data-i18n="bolumGom">Bölümleri (chapters) MP4'e göm</b><small data-i18n="bolumGomAciklama">Videoda bölüm işaretleri varsa oynatıcıda ve kurguda görünür.</small></div>
+          <span class="anahtar"><input type="checkbox" id="aBolumGom"><span class="ray"></span></span></label>
+      </div>
+
+      <h4 data-i18n="genel">Genel</h4>
+      <div class="grup">
+        <label class="satir"><div><b data-i18n="dil">Language</b></div>
+          <select id="aDil">
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="ja">日本語</option>
+          </select></label>
+        <label class="satir"><div><b data-i18n="ayniAndaIndirme">Aynı anda indirme</b></div><input type="number" id="aEsZamanli" min="1" max="8"></label>
+        <label class="satir"><div><b data-i18n="bildirimGoster">Bitince bildirim göster</b><small data-i18n="bildirimAciklama">Pencere arka plandayken.</small></div>
+          <span class="anahtar"><input type="checkbox" id="aBildirim"><span class="ray"></span></span></label>
+        <label class="satir"><div><b data-i18n="tarayiciCerezleri">Tarayıcı çerezleri</b><small data-i18n="cerezAciklama">Giriş isteyen videolar için (özel ya da yaş sınırlı videolar). O tarayıcıda hesabına girmiş olmalısın.</small></div>
+          <select id="aCerez"><option value="" data-i18n="kullanma">Kullanma</option><option value="chrome">Chrome</option><option value="safari">Safari</option><option value="firefox">Firefox</option><option value="brave">Brave</option><option value="edge">Edge</option><option value="arc">Arc</option></select></label>
+      </div>
+
+      <h4 data-i18n="indirmeMotoru">İndirme motoru</h4>
+      <div class="grup">
+        <div class="satir"><div><b id="aSurum">yt-dlp</b><small data-i18n="motorAciklama">Bir site indirmeyi bırakırsa önce bunu dene.</small></div><button type="button" class="hafif kucuk" id="aGuncelle" data-i18n="guncelle">Güncelle</button></div>
+      </div>
+    </div>
+    <div class="d-alt"><button type="button" class="ana" id="aKaydet" data-i18n="kaydet">Kaydet</button></div>
+  </dialog>
+
+  <dialog id="topluDialog" class="ayarlar">
+    <div class="d-ust"><h2 data-i18n="topluBaslik">Toplu bağlantı indir</h2><button type="button" class="ikon" id="tKapat" data-i18n-aria="kapat" aria-label="Kapat"><svg class="ik"><use href="#i-x"/></svg></button></div>
+    <div class="d-govde">
+      <p class="toplu-ipucu" data-i18n="topluAciklama">Her satıra bir bağlantı yapıştır.</p>
+      <textarea id="topluMetin" class="toplu-alan" spellcheck="false" data-i18n-ph="topluPlaceholder" placeholder="https://...&#10;https://..."></textarea>
+      <div class="grup" style="margin-top:12px">
+        <label class="satir"><div><b data-i18n="format">Biçim / Kalite</b></div>
+          <select id="tKalite">
+            <option value="en-iyi" data-i18n="enIyi">En iyi</option>
+            <option value="2160">4K · 2160p</option>
+            <option value="1440">2K · 1440p</option>
+            <option value="1080">1080p</option>
+            <option value="720">720p</option>
+            <option value="mp3">MP3 (320 kbps)</option>
+            <option value="m4a">M4A (AAC)</option>
+            <option value="flac">FLAC</option>
+            <option value="wav">WAV</option>
+          </select></label>
+        <label class="satir"><div><b data-i18n="prores">ProRes (.mov)</b></div>
+          <span class="anahtar"><input type="checkbox" id="tProres"><span class="ray"></span></span></label>
+      </div>
+    </div>
+    <div class="d-alt"><button type="button" class="ana" id="topluEkle" data-i18n="topluEkle">Hepsini sıraya ekle</button></div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></symbol>
+    <symbol id="i-indir" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-klasor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-ayar" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+    <symbol id="i-muzik" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-oynat" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-bul" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-kes" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pano" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3h5v1.5"/></symbol>
+    <symbol id="i-tamam" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-uyari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+    <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-goster" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></symbol>
+    <symbol id="i-resim" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+    <symbol id="i-toplu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10M18 15v6M15 18h6"/></symbol>
+    <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  </svg>
+
+  <script src="dil.js"></script>
+  <script src="yardimci.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>

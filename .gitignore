@@ -1,0 +1,18 @@
+# Runtime settings & logs
+ayarlar.json
+*.log
+
+# Build artifacts & installers
+*.app/
+*.ccx
+*.ico
+*.icns
+*.zip
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
