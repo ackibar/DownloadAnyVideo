@@ -2,6 +2,8 @@
 
 **Türkçe** | [English](README.md)
 
+![DownloadAnyVideo](assets/screenshot.png)
+
 `yt-dlp` ve `ffmpeg` tabanlı, ek paket bağımlılığı olmayan yerel video ve ses indirici. macOS için yerel uygulama (`Swift + WKWebView`), Windows için Edge uygulama kipi kısayolu ile çalışır.
 
 ## Sorumluluk Reddi

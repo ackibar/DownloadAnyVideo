@@ -2,6 +2,8 @@
 
 [Türkçe](README.tr.md) | **English**
 
+![DownloadAnyVideo](assets/screenshot.png)
+
 A lightweight, zero-dependency local video & audio downloader built on top of `yt-dlp` and `ffmpeg`, with a native macOS app (`Swift + WKWebView`) and a Windows Edge app mode launcher.
 
 ## Disclaimer
